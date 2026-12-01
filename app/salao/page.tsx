@@ -186,7 +186,6 @@ export default function SalaoPage() {
   if (!data) return null
 
   const top3 = data.farmers.slice(0, 3)
-  const mid = Math.ceil(data.farmers.length / 2)
 
   const totalValor = data.farmers.reduce((sum, f) => sum + f.valor, 0)
   const ts = new Date(data.updatedAt)
@@ -237,10 +236,9 @@ export default function SalaoPage() {
           )}
         </section>
 
-        {/* Two-column ranking */}
-        <section className="flex-1 flex gap-4 min-h-0">
-          <RankingColumn farmers={data.farmers.slice(0, mid)} />
-          <RankingColumn farmers={data.farmers.slice(mid)} />
+        {/* Ranking table */}
+        <section className="flex-1 min-h-0">
+          <RankingColumn farmers={data.farmers} />
         </section>
       </div>
 
