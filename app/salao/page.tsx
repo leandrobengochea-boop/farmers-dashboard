@@ -81,12 +81,12 @@ function PodiumCard({ farmer, rank }: { farmer: SalaoFarmerData; rank: 1 | 2 | 3
 
 /* ═══════════════════ Ranking Column ═══════════════════ */
 
-const COL_GRID = 'grid grid-cols-[48px_1fr_56px_80px_48px_48px_48px_48px] items-center'
+const COL_GRID = 'grid grid-cols-[60px_1fr_80px_100px_70px_70px_70px_70px] items-center'
 
 function RankingColumn({ farmers }: { farmers: SalaoFarmerData[] }) {
   return (
     <div className="flex-1 flex flex-col border border-zinc-800/40 rounded-xl bg-zinc-900/20 backdrop-blur-sm overflow-hidden">
-      <div className={`${COL_GRID} bg-zinc-800/25 shrink-0 px-3`}>
+      <div className={`${COL_GRID} bg-zinc-800/25 shrink-0 px-6`}>
         {['#', 'Farmer', 'Emp.', 'Valor', 'R.R.', 'R.A.', 'C.E.', 'T.C.'].map((h, i) => (
           <span key={h} className={`py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-600 ${
             i === 0 ? 'text-center' :
@@ -104,7 +104,7 @@ function RankingColumn({ farmers }: { farmers: SalaoFarmerData[] }) {
           return (
             <div
               key={f.ownerId}
-              className={`flex-1 ${COL_GRID} px-3 border-b border-zinc-800/25 last:border-b-0 min-h-0 tabular-nums ${rowBg}`}
+              className={`flex-1 ${COL_GRID} px-6 border-b border-zinc-800/25 last:border-b-0 min-h-0 tabular-nums ${rowBg}`}
             >
               <span className={`text-center text-base font-bold ${
                 f.rank === 1 ? 'text-amber-400' :
