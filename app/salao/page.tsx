@@ -35,23 +35,23 @@ const PODIUM_STYLES = {
     num: 'text-[48px]', barH: 'h-8',
     barGrad: 'from-amber-400/25 to-amber-400/5 border-amber-400/25',
     medal: 'text-2xl', name: 'text-[14px]', sub: 'text-[10px]',
-    valor: 'text-[13px]', pad: 'px-3 py-2.5',
+    valor: 'text-[13px]', pad: 'px-3 py-1.5',
   },
   2: {
     w: 'w-[230px]', border: 'border-zinc-400/25', glow: '',
     grad: 'from-zinc-400/10 to-zinc-500/5', accent: 'text-zinc-300',
-    num: 'text-[40px]', barH: 'h-5',
+    num: 'text-[40px]', barH: 'h-4',
     barGrad: 'from-zinc-400/15 to-zinc-400/5 border-zinc-400/15',
     medal: 'text-xl', name: 'text-[13px]', sub: 'text-[10px]',
-    valor: 'text-xs', pad: 'px-3 py-2',
+    valor: 'text-xs', pad: 'px-3 py-1.5',
   },
   3: {
     w: 'w-[220px]', border: 'border-amber-700/25', glow: '',
     grad: 'from-amber-700/10 to-amber-700/5', accent: 'text-amber-600',
-    num: 'text-[36px]', barH: 'h-3',
+    num: 'text-[36px]', barH: 'h-2',
     barGrad: 'from-amber-700/15 to-amber-700/5 border-amber-700/15',
     medal: 'text-xl', name: 'text-[13px]', sub: 'text-[10px]',
-    valor: 'text-xs', pad: 'px-3 py-2',
+    valor: 'text-xs', pad: 'px-3 py-1.5',
   },
 } as const
 
@@ -204,7 +204,7 @@ export default function SalaoPage() {
       />
 
       {/* Header */}
-      <header className="flex items-center justify-between px-8 py-3 border-b border-zinc-800/30 shrink-0 relative z-10">
+      <header className="flex items-center justify-between px-8 py-2 border-b border-zinc-800/30 shrink-0 relative z-10">
         <div className="flex items-center gap-4">
           <span className="text-2xl">🏆</span>
           <h1 className="text-2xl font-black tracking-[.16em] uppercase bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 bg-clip-text text-transparent">
@@ -224,7 +224,7 @@ export default function SalaoPage() {
       </header>
 
       {/* Content */}
-      <div className="flex-1 flex flex-col min-h-0 px-6 py-3 gap-3 relative z-10">
+      <div className="flex-1 flex flex-col min-h-0 px-6 py-2 gap-2 relative z-10">
         {/* Podium */}
         <section className="flex items-end justify-center gap-4 shrink-0">
           {top3.length >= 3 && (
@@ -237,13 +237,13 @@ export default function SalaoPage() {
         </section>
 
         {/* Ranking table */}
-        <section className="flex-1 min-h-0">
+        <section className="flex-1 min-h-0 flex flex-col">
           <RankingColumn farmers={data.farmers} />
         </section>
       </div>
 
       {/* Footer */}
-      <footer className="flex items-center justify-end gap-6 px-8 py-2 border-t border-zinc-800/30 text-xs text-zinc-600 shrink-0 relative z-10">
+      <footer className="flex items-center justify-end gap-6 px-8 py-1.5 border-t border-zinc-800/30 text-xs text-zinc-600 shrink-0 relative z-10">
         <span className="text-sm font-bold text-amber-400">
           Total vendido: {totalValor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 })}
         </span>
