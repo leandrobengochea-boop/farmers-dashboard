@@ -25,7 +25,7 @@ function monthLabel(m: string) {
 
 const MEDAL: Record<number, string> = { 1: '🥇', 2: '🥈', 3: '🥉' }
 
-/* ═══════════════════ Podium Styles ═══════════════════ */
+/* ═══════════════════ Podium Card ═══════════════════ */
 
 const PODIUM_STYLES = {
   1: {
@@ -35,7 +35,7 @@ const PODIUM_STYLES = {
     num: 'text-[48px]', barH: 'h-8',
     barGrad: 'from-amber-400/25 to-amber-400/5 border-amber-400/25',
     medal: 'text-2xl', name: 'text-[14px]', sub: 'text-[10px]',
-    valor: 'text-[13px]', pad: 'px-3 py-2.5', round: 'rounded-t-2xl rounded-b-xl',
+    valor: 'text-[13px]', pad: 'px-3 py-2.5',
   },
   2: {
     w: 'w-[230px]', border: 'border-zinc-400/25', glow: '',
@@ -43,7 +43,7 @@ const PODIUM_STYLES = {
     num: 'text-[40px]', barH: 'h-5',
     barGrad: 'from-zinc-400/15 to-zinc-400/5 border-zinc-400/15',
     medal: 'text-xl', name: 'text-[13px]', sub: 'text-[10px]',
-    valor: 'text-xs', pad: 'px-3 py-2', round: 'rounded-t-2xl rounded-b-xl',
+    valor: 'text-xs', pad: 'px-3 py-2',
   },
   3: {
     w: 'w-[220px]', border: 'border-amber-700/25', glow: '',
@@ -51,45 +51,15 @@ const PODIUM_STYLES = {
     num: 'text-[36px]', barH: 'h-3',
     barGrad: 'from-amber-700/15 to-amber-700/5 border-amber-700/15',
     medal: 'text-xl', name: 'text-[13px]', sub: 'text-[10px]',
-    valor: 'text-xs', pad: 'px-3 py-2', round: 'rounded-t-2xl rounded-b-xl',
+    valor: 'text-xs', pad: 'px-3 py-2',
   },
 } as const
 
-const COMPACT_PODIUM_STYLES = {
-  1: {
-    w: 'w-[155px]', border: 'border-amber-400/25', glow: '',
-    grad: 'from-amber-400/10 to-amber-500/5', accent: 'text-amber-400',
-    num: 'text-[26px]', barH: 'h-3.5',
-    barGrad: 'from-amber-400/20 to-amber-400/5 border-amber-400/15',
-    medal: 'text-lg', name: 'text-[11px]', sub: 'text-[7px]',
-    valor: 'text-[9px]', pad: 'px-2.5 py-1.5', round: 'rounded-t-xl rounded-b-lg',
-  },
-  2: {
-    w: 'w-[135px]', border: 'border-zinc-400/15', glow: '',
-    grad: 'from-zinc-400/10 to-zinc-500/5', accent: 'text-zinc-300',
-    num: 'text-[22px]', barH: 'h-2',
-    barGrad: 'from-zinc-400/10 to-zinc-400/5 border-zinc-400/10',
-    medal: 'text-base', name: 'text-[10px]', sub: 'text-[7px]',
-    valor: 'text-[9px]', pad: 'px-2.5 py-1.5', round: 'rounded-t-xl rounded-b-lg',
-  },
-  3: {
-    w: 'w-[130px]', border: 'border-amber-700/15', glow: '',
-    grad: 'from-amber-700/10 to-amber-700/5', accent: 'text-amber-600',
-    num: 'text-[20px]', barH: 'h-1',
-    barGrad: 'from-amber-700/10 to-amber-700/5 border-amber-700/10',
-    medal: 'text-base', name: 'text-[10px]', sub: 'text-[7px]',
-    valor: 'text-[9px]', pad: 'px-2.5 py-1.5', round: 'rounded-t-xl rounded-b-lg',
-  },
-} as const
-
-/* ═══════════════════ Podium Card ═══════════════════ */
-
-function PodiumCard({ farmer, rank, compact = false }: { farmer: SalaoFarmerData; rank: 1 | 2 | 3; compact?: boolean }) {
-  const styles = compact ? COMPACT_PODIUM_STYLES : PODIUM_STYLES
-  const s = styles[rank]
+function PodiumCard({ farmer, rank }: { farmer: SalaoFarmerData; rank: 1 | 2 | 3 }) {
+  const s = PODIUM_STYLES[rank]
   return (
     <div className={`flex flex-col ${s.w}`}>
-      <div className={`flex flex-col items-center gap-0.5 ${s.pad} ${s.round.split(' ')[0]} border border-b-0 bg-gradient-to-b backdrop-blur-sm ${s.border} ${s.glow} ${s.grad}`}>
+      <div className={`flex flex-col items-center gap-0.5 ${s.pad} rounded-t-2xl border border-b-0 bg-gradient-to-b backdrop-blur-sm ${s.border} ${s.glow} ${s.grad}`}>
         <span className={`${s.medal} leading-none`}>{MEDAL[rank]}</span>
         <span className={`${s.name} font-semibold text-zinc-100 truncate max-w-full leading-snug mt-0.5`}>
           {farmer.name}
@@ -104,7 +74,7 @@ function PodiumCard({ farmer, rank, compact = false }: { farmer: SalaoFarmerData
           {fmtBRL(farmer.valor)}
         </span>
       </div>
-      <div className={`w-full ${s.barH} bg-gradient-to-t ${s.barGrad} ${s.round.split(' ')[1]} border border-t-0`} />
+      <div className={`w-full ${s.barH} bg-gradient-to-t ${s.barGrad} rounded-b-xl border border-t-0`} />
     </div>
   )
 }
@@ -215,11 +185,10 @@ export default function SalaoPage() {
 
   if (!data) return null
 
-  const farmerTop3 = data.farmers.slice(0, 3)
+  const top3 = data.farmers.slice(0, 3)
   const mid = Math.ceil(data.farmers.length / 2)
-  const bdrTop3 = data.bdrs.slice(0, 3)
 
-  const totalValor = [...data.farmers, ...data.bdrs].reduce((sum, f) => sum + f.valor, 0)
+  const totalValor = data.farmers.reduce((sum, f) => sum + f.valor, 0)
   const ts = new Date(data.updatedAt)
   const hhmm = `${String(ts.getHours()).padStart(2, '0')}:${String(ts.getMinutes()).padStart(2, '0')}`
 
@@ -255,42 +224,25 @@ export default function SalaoPage() {
         </div>
       </header>
 
-      {/* Farmer section */}
+      {/* Content */}
       <div className="flex-1 flex flex-col min-h-0 px-6 py-3 gap-3 relative z-10">
-        {/* Farmer Podium */}
+        {/* Podium */}
         <section className="flex items-end justify-center gap-4 shrink-0">
-          {farmerTop3.length >= 3 && (
+          {top3.length >= 3 && (
             <>
-              <PodiumCard farmer={farmerTop3[1]} rank={2} />
-              <PodiumCard farmer={farmerTop3[0]} rank={1} />
-              <PodiumCard farmer={farmerTop3[2]} rank={3} />
+              <PodiumCard farmer={top3[1]} rank={2} />
+              <PodiumCard farmer={top3[0]} rank={1} />
+              <PodiumCard farmer={top3[2]} rank={3} />
             </>
           )}
         </section>
 
-        {/* Two-column farmer ranking */}
+        {/* Two-column ranking */}
         <section className="flex-1 flex gap-4 min-h-0">
           <RankingColumn farmers={data.farmers.slice(0, mid)} />
           <RankingColumn farmers={data.farmers.slice(mid)} />
         </section>
       </div>
-
-      {/* BDR Section */}
-      <section className="shrink-0 border-t border-zinc-800/40 px-6 pt-2 pb-1.5 relative z-10">
-        <div className="text-[10px] font-medium uppercase tracking-[.2em] text-zinc-600 mb-1.5 flex items-center gap-3">
-          BDR
-          <div className="flex-1 h-px bg-zinc-800/50" />
-        </div>
-        <div className="flex items-end justify-center gap-3">
-          {bdrTop3.length >= 3 && (
-            <>
-              <PodiumCard farmer={bdrTop3[1]} rank={2} compact />
-              <PodiumCard farmer={bdrTop3[0]} rank={1} compact />
-              <PodiumCard farmer={bdrTop3[2]} rank={3} compact />
-            </>
-          )}
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="flex items-center justify-end gap-6 px-8 py-2 border-t border-zinc-800/30 text-xs text-zinc-600 shrink-0 relative z-10">
